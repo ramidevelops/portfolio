@@ -170,7 +170,7 @@ html.page-entering .layout {
 
 /* ─── Main ───────────────────────────────────────────────── */
 .main {
-  padding: 4rem;
+  padding: 0rem 4rem;
   display: flex;
   gap:2rem;
   flex-direction: column;
@@ -181,14 +181,12 @@ html.page-entering .layout {
 
 /* Tighter home layout so everything stays in one view under the clock */
 .layout-home .main {
-  padding-top: 0;
-  padding-bottom: 2rem;
   gap: 3rem;
   justify-content: center;
 }
 
 /* ─── Hero ───────────────────────────────────────────────── */
-.hero { display: flex; flex-direction: column; gap: 2rem; }
+.hero { display: flex; flex-direction: column; gap: 1.5rem; }
 
 .hero h1 {
   font-size: clamp(2.6rem, 4.5vw, 3.8rem);
@@ -277,7 +275,7 @@ html.page-entering .layout {
 }
 
 .hero-intro {
-  width: 70%;
+  width: 75%;
   font-size: 1rem;
   line-height: 1.7;
   color: #9f9c9c;
@@ -591,8 +589,9 @@ html.page-entering .layout {
 
 /* ─── Responsive ─────────────────────────────────────────── */
 @media (max-width: 768px) {
-  .main { padding: 2rem 1.5rem; margin: 0; width: 100%; }
+  .main { padding: 3rem 1.5rem; margin: 0; width: 100%; }
   .img-grid-2, .img-grid-3 { grid-template-columns: 1fr; }
   .tag-row {display: none;}
   .project-meta {display: none;}
+  .hero-intro {width: 100%;}
 }
