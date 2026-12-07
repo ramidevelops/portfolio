@@ -4,47 +4,37 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <base href="./">
-  <title>Ramon Villamediana</title>
-  <meta name="description" content="Senior visual designer with brand, UI, and frontend experience. Fortune 500 in-house and Accenture agency — $3B in deal value.">
-  <meta property="og:title" content="Ramon Villamediana — Visual Designer">
-  <meta property="og:description" content="Brand to UI. Print to code. Ramon Villamediana is the visual lead at a Fortune 500, previously at Accenture across $3B in deals.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://ramidevelops.github.io/portfolio/">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Ramon Villamediana — Visual Designer">
-  <meta name="twitter:description" content="Brand to UI. Print to code. Fortune 500 + Accenture. $3B in deals.">
+  <title>Ramon. Brand to UI, print to code.</title>
+<meta name="description" content="Visual lead at a Fortune 500. Previously Accenture, $3B in deals.">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://helloramon.com/">
+<meta property="og:title" content="Ramon. Brand to UI, print to code.">
+<meta property="og:description" content="Visual lead at a Fortune 500. Previously Accenture, $3B in deals.">
+<meta property="og:image" content="https://helloramon.com/og-image.png">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ramon. Brand to UI, print to code.">
+<meta name="twitter:description" content="Visual lead at a Fortune 500. Previously Accenture, $3B in deals.">
+<meta name="twitter:image" content="https://helloramon.com/og-image.png">
+
   <link rel="stylesheet" href="style.css">
   <script src="page-transition.js"></script>
-  <script src="/assets/flag-header.js" defer></script>
+  <script src="assets/rv-clock.js" defer></script>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <script>
-    try {
-      if (sessionStorage.getItem('portfolioLoaderSeen') === 'true') {
-        document.documentElement.classList.add('skip-site-loader');
-      } else {
-        document.documentElement.classList.add('initial-site-visit');
-        sessionStorage.setItem('portfolioLoaderSeen', 'true');
-      }
-    } catch (error) {
-      document.documentElement.classList.add('initial-site-visit');
-    }
-  </script>
 
 </head>
 <body class="home-page">
-  <div class="site-loader" role="status" aria-label="Loading">
-    <img src="assets/parcel-11-1x1-loop.svg" alt="" width="2400" height="2400">
-  </div>
+  <div class="clock-loader-overlay" aria-hidden="true"></div>
   <div class="layout layout-home">
     <main class="main">
-    
       <section class="hero">
-        
-      <flag-header height="96"></flag-header>
-
-      <div><img class="rv-logo" src="assets/rv-logo.svg" alt="Ramon Villamediana logo"></div>
+        <div class="hero-branding">
+          <img class="rv-logo" src="assets/rv-logo.svg" alt="Ramon Villamediana logo">
+          <div id="rv-clock" role="img" aria-label="Clock"></div>
+        </div>
       <div>
-        <p class="hero-intro"><span style="font-weight: 400; color: #1e1e1e;">Brand to UI. Print to Code. </span><a class="about-name" href="about.html" aria-label="Learn more about Ramon"><span class="about-name-label">Ramon<span class="about-tooltip" role="tooltip">learn more about me</span></span></a> is currently the visual lead at a Fortune 500 [$MOS] — previously at Accenture, engaged in $3B worth of deals as a visual designer.</p></div>
+        <p class="hero-intro"><span style="font-weight: 400; color: #1e1e1e;">Brand to UI. Print to Code. </span><a class="about-name" href="about.html" aria-label="Learn more about Ramon"><span class="about-name-label">Ramon<span class="about-tooltip" role="tooltip">learn more about me</span></span></a> is currently the visual lead at Mosaic [NYSE:$MOS] — previously at Accenture, engaged in $3B worth of deals as a visual designer.</p></div>
 
         <div class="hero-actions">
           <button class="hero-email" type="button">
@@ -182,17 +172,6 @@
 
 
 <script>
-window.addEventListener('load', () => {
-  if (!document.documentElement.classList.contains('initial-site-visit')) {
-    document.querySelector('.site-loader')?.classList.add('is-hidden');
-    return;
-  }
-
-  setTimeout(() => {
-    document.querySelector('.site-loader')?.classList.add('is-hidden');
-  }, 2000);
-});
-
 document.addEventListener('DOMContentLoaded', () => {
     const btn = document.querySelector('.hero-email');
     const txt = btn?.querySelector('.email-text');
