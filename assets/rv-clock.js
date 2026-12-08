@@ -3,7 +3,19 @@
   const heroBranding = document.querySelector('.hero-branding');
   if (!el || !heroBranding) return;
   const smallScreen = window.matchMedia('(max-width: 600px)').matches;
-  if (smallScreen) {
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let firstVisit = false;
+  try {
+    firstVisit = sessionStorage.getItem('portfolioClockIntroSeen') !== 'true';
+    if (firstVisit) sessionStorage.setItem('portfolioClockIntroSeen', 'true');
+  } catch (error) {
+    console.warn('Clock intro state is unavailable because session storage could not be accessed.', error);
+  }
+  const playIntro = firstVisit && !smallScreen && !still;
+
+  if (playIntro) {
+    document.body.classList.add('clock-loading');
+  } else {
     document.body.classList.add('clock-ready');
   }
 
@@ -25,10 +37,14 @@
     const x = 10 + (i % 5) * 20;
     const y = 10 + Math.floor(i / 5) * 20;
     const dot = make('circle', { cx: x, cy: y, r: 2.2 }, svg);
-    dot.style.fill = colors[i % colors.length];
-    const dx = 8 + Math.random() * 84 - x;
-    const dy = 8 + Math.random() * 84 - y;
-    dot.style.transform = `translate(${dx}px,${dy}px)`;
+    dot.style.fill = playIntro ? colors[i % colors.length] : keep[i] || colors[i % colors.length];
+    if (playIntro) {
+      const dx = 8 + Math.random() * 84 - x;
+      const dy = 8 + Math.random() * 84 - y;
+      dot.style.transform = `translate(${dx}px,${dy}px)`;
+    } else {
+      dot.style.transition = 'none';
+    }
     dots.push(dot);
   }
 
@@ -54,6 +70,12 @@
     requestAnimationFrame(tick);
   }
   tick();
+
+  if (!playIntro) {
+    hands.style.transition = 'none';
+    el.classList.add('ready');
+    return;
+  }
 
   function settle() {
     dots.forEach((dot, i) => {
@@ -95,17 +117,5 @@
     }, { once: true });
   }
 
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (still) {
-    dots.forEach((dot, i) => {
-      dot.style.transition = 'none';
-      dot.style.transform = 'none';
-      dot.style.fill = keep[i] || colors[i % colors.length];
-    });
-    el.classList.add('ready');
-    finishClock(false);
-  } else {
-    if (!smallScreen) document.body.classList.add('clock-loading');
-    window.setTimeout(settle, 200);
-  }
+  window.setTimeout(settle, 200);
 })();
