@@ -170,7 +170,7 @@ html.page-entering .layout {
 
 /* ─── Main ───────────────────────────────────────────────── */
 .main {
-  padding: 0rem 4rem;
+  padding: 4rem;
   display: flex;
   gap:2rem;
   flex-direction: column;
@@ -181,7 +181,7 @@ html.page-entering .layout {
 
 /* Tighter home layout so everything stays in one view under the clock */
 .layout-home .main {
-  gap: 3rem;
+  padding: 0 4rem;
   justify-content: center;
 }
 
@@ -594,4 +594,7 @@ html.page-entering .layout {
   .tag-row {display: none;}
   .project-meta {display: none;}
   .hero-intro {width: 100%;}
+  .layout-home .main {
+    padding: 3rem 1.5rem;
+  }
 }
