@@ -85,27 +85,3 @@ window.addEventListener('pageshow', (event) => {
   root.classList.remove('page-leaving', 'page-entering');
   requestAnimationFrame(() => root.classList.add('page-entering'));
 });
-
-document.addEventListener('DOMContentLoaded', () => {
-  if (reduceMotion || !('IntersectionObserver' in window) || document.body.classList.contains('home-page')) return;
-
-  const revealItems = document.querySelectorAll('.project-body > *');
-  const observer = new IntersectionObserver((entries, currentObserver) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        currentObserver.unobserve(entry.target);
-      }
-    });
-  }, {
-    rootMargin: '0px 0px -10% 0px',
-    threshold: 0.05
-  });
-
-  revealItems.forEach((item) => {
-    if (item.getBoundingClientRect().top >= window.innerHeight * 0.95) {
-      item.classList.add('scroll-reveal');
-      observer.observe(item);
-    }
-  });
-});

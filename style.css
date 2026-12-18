@@ -535,31 +535,6 @@ html.page-entering .layout {
       display: block;
     }
 
-.project-body > .scroll-reveal {
-  opacity: 0;
-  filter: blur(8px);
-  transform: translateY(14px);
-  transition:
-    filter 600ms ease,
-    transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.project-body > .scroll-reveal.is-visible {
-  opacity: 1;
-  filter: blur(0);
-  transform: translateY(0);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .project-body > .scroll-reveal,
-  .project-body > .scroll-reveal.is-visible {
-    opacity: 1;
-    filter: none;
-    transform: none;
-    transition: none;
-  }
-}
-
     .project-video {
       width: 100%;
       height: auto;
