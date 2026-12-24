@@ -576,25 +576,28 @@ html.page-entering .layout {
 /* ─── Case study highlights ─────────────────────────────────────────── */
 .highlights {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 2rem 2.5rem;
-  padding: 1.75rem 0;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: clamp(0.75rem, 3vw, 2.5rem);
+  padding: clamp(1.1rem, 3vw, 1.75rem) 0;
   border-top: 0.5px solid rgba(0,0,0,0.12);
   border-bottom: 0.5px solid rgba(0,0,0,0.12);
 }
-.highlight { display: flex; flex-direction: column; gap: 0.6rem; }
+.highlight { display: flex; flex-direction: column; gap: clamp(0.35rem, 1.2vw, 0.6rem); min-width: 0; }
 .highlight-number {
   font-family: 'ABC Areal', sans-serif;
-  font-size: clamp(2.5rem, 6vw, 3.75rem);
+  font-size: clamp(1.3rem, 5.6vw, 3rem);
   font-weight: 400;
   letter-spacing: -0.04em;
   line-height: 1;
   color: #0a0a0a;
+  white-space: nowrap;
 }
 .highlight-text {
   font-family: 'ABC Areal', sans-serif;
-  font-size: 0.875rem;
-  line-height: 1.4;
+  font-size: clamp(0.65rem, 1.9vw, 0.875rem);
+  line-height: 1.35;
   color: rgba(0,0,0,0.72);
   max-width: 22ch;
+  overflow-wrap: anywhere;
 }
