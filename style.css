@@ -573,3 +573,28 @@ html.page-entering .layout {
     padding: 3rem 1.5rem;
   }
 }
+/* ─── Case study highlights ─────────────────────────────────────────── */
+.highlights {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 2rem 2.5rem;
+  padding: 1.75rem 0;
+  border-top: 0.5px solid rgba(0,0,0,0.12);
+  border-bottom: 0.5px solid rgba(0,0,0,0.12);
+}
+.highlight { display: flex; flex-direction: column; gap: 0.6rem; }
+.highlight-number {
+  font-family: 'ABC Areal', sans-serif;
+  font-size: clamp(2.5rem, 6vw, 3.75rem);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: #0a0a0a;
+}
+.highlight-text {
+  font-family: 'ABC Areal', sans-serif;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: rgba(0,0,0,0.72);
+  max-width: 22ch;
+}
