@@ -658,22 +658,6 @@ html.page-entering .layout {
 }
 .board-tile:focus-visible { outline: 2px solid #0a0a0a; outline-offset: 3px; z-index: 2; }
 
-@media (max-width: 768px) {
-  .board {
-    aspect-ratio: auto;
-    container-type: normal;
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-    padding: 1rem;
-    background-size: 16px 16px;
-  }
-  .board-group { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; align-items: start; }
-  .board-label { position: static; grid-column: 1 / -1; font-size: 0.65rem; }
-  .board-tile { position: static; width: auto; }
-  .board-tile.span2 { grid-column: 1 / -1; }
-}
-
 /* Lightbox */
 .lb {
   position: fixed; inset: 0; z-index: 2000;
